@@ -150,6 +150,17 @@ h2 {
     font-size: 0.94rem;
 }
 
+.credential-section {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.credential-section h2 {
+    color: #173d4c;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
 .credential-grid {
     display: grid;
     grid-template-columns: max-content 1fr;
