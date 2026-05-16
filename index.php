@@ -5,7 +5,7 @@ require __DIR__ . '/config.php';
 
 $user = current_user();
 if ($user !== null) {
-    redirect($user['role'] === 'admin' ? 'admin.php' : 'judge.php');
+    redirect($user['role'] === 'admin' ? '/admin.php' : '/judge.php');
 }
 
 $error = null;
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($foundUser && password_verify($password, $foundUser['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int) $foundUser['id'];
-        redirect($foundUser['role'] === 'admin' ? 'admin.php' : 'judge.php');
+        redirect($foundUser['role'] === 'admin' ? '/admin.php' : '/judge.php');
     }
 
     $error = 'The username or password is incorrect.';
@@ -65,9 +65,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <div class="credential-card">
-                <strong>Demo accounts</strong>
-                <span>Judges: judge1, judge2, judge3, judge4 / Judge123!</span>
-                <span>Admin: admin / Admin123!</span>
+                <strong>Login credentials</strong>
+                <div class="credential-section">
+                    <h2>Judges</h2>
+                    <div class="credential-grid">
+                        <span>Usernames</span>
+                        <code>judge1, judge2, judge3, judge4</code>
+                        <span>Password</span>
+                        <code>Judge123!</code>
+                    </div>
+                </div>
+                <div class="credential-section">
+                    <h2>Admin</h2>
+                    <div class="credential-grid">
+                        <span>Username</span>
+                        <code>admin</code>
+                        <span>Password</span>
+                        <code>Admin123!</code>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
